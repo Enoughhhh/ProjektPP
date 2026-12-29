@@ -14,5 +14,7 @@ typedef struct Element {
     Proba proba;
     struct Element *next;
 } Element;
+void dodajprobe(Element **lista);
+void wyswietlproby(Element *lista);
 
 #endif
