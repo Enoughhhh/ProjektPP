@@ -52,4 +52,30 @@ void wyswietlproby(Element *lista){
 
         lista = lista->next;
     }
+
+}
+void szukajprobe(Element *lista, int numer){
+    while(lista != NULL) {
+        if (lista->proba.numer == numer) {
+            printf("\nNumer proby: %d\n", lista->proba.numer);
+            printf("Lazik: %s\n", lista->proba.lazik);
+            printf("Odcinek: %s\n", lista->proba.odcinek);
+
+            printf("Pomiary: ");
+
+            if (lista->proba.liczbapomiarow == 0) {
+                printf("Brak pomiarow");
+            } else {
+                for (int i = 0; i < lista->proba.liczbapomiarow; i++){
+                    printf("%d%% ", lista->proba.pomiary[i]);
+                }
+            }
+
+            printf("\n");
+            return;
+        }
+        
+        lista = lista->next;
+    }
+    printf("Nie znaleziono proby o podanym numerze.\n");
 }

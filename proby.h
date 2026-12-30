@@ -16,5 +16,6 @@ typedef struct Element {
 } Element;
 void dodajprobe(Element **lista);
 void wyswietlproby(Element *lista);
+void szukajprobe(Element *lista, int numer);
 
 #endif
