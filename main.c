@@ -9,10 +9,19 @@ int main() {
     dodajprobe(&lista);
     dodajprobe(&lista);
 
-    wyswietlproby(lista);
-
-    printf("\nPodaj numer proby do wyszukania: ");
+    printf("\nPodaj numer proby do edycji: ");
     scanf("%d", &numer);
+
+    edytujprobe(lista, numer);
+
+    printf("\nPodaj numer proby do dodania pomiaru: ");
+    scanf("%d", &numer);
+
+    dodajpomiar(lista, numer);
+    dodajpomiar(lista, numer);
+    dodajpomiar(lista, numer);
+    
+    wyswietlproby(lista);
 
     szukajprobe(lista, numer);
 

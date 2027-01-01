@@ -54,6 +54,7 @@ void wyswietlproby(Element *lista){
     }
 
 }
+
 void szukajprobe(Element *lista, int numer){
     while(lista != NULL) {
         if (lista->proba.numer == numer) {
@@ -78,4 +79,81 @@ void szukajprobe(Element *lista, int numer){
         lista = lista->next;
     }
     printf("Nie znaleziono proby o podanym numerze.\n");
+}
+
+void edytujprobe(Element *lista, int numer) {
+    while (lista != NULL) {
+        if (lista->proba.numer == numer) {
+            int wybor;
+
+            printf("1. Zmien nazwe lazika\n");
+            printf("2. Zmien nazwe odcinka\n");
+            printf("Wybor: ");
+            scanf("%d", &wybor);
+
+            if (wybor == 1){
+                printf("Podaj nowa nazwe lazika: ");
+                scanf(" %60[^\n]", lista->proba.lazik);
+            } else if (wybor == 2){
+                printf("Podaj nowa nazwe odcinka: ");
+                scanf(" %80[^\n]", lista->proba.odcinek);
+            } else {
+                printf("Niepoprawny wybor!\n");
+                return;
+            }
+
+            printf("Zmieniono dane proby!\n");
+            return;
+        }
+
+        lista = lista->next;
+    }
+
+    printf("Nie znaleziono proby.\n");
+}
+
+void dodajpomiar(Element *lista, int numer) {
+    while (lista != NULL) {
+        if (lista->proba.numer == numer) {
+            int pomiar;
+
+            printf("Podaj poziom naladowania (0-100): ");
+            scanf("%d", &pomiar);
+
+            if (pomiar < 0 || pomiar > 100) {
+                printf("Niepoprawny pomiar!\n");
+                return;
+            }
+
+            if (lista->proba.liczbapomiarow == lista->proba.pojemnosc) {
+                int nowapojemnosc;
+
+                if (lista->proba.pojemnosc == 0){
+                    nowapojemnosc = 2;
+                } else {
+                    nowapojemnosc = lista->proba.pojemnosc * 2;
+                }
+                
+                int *temp = realloc(lista->proba.pomiary, nowapojemnosc * sizeof(int));
+
+                if (temp == NULL){
+                    printf("Blad pamieci!\n");
+                    return;
+                }
+
+                lista->proba.pomiary = temp;
+                lista->proba.pojemnosc = nowapojemnosc;
+            }
+
+            lista->proba.pomiary[lista->proba.liczbapomiarow] = pomiar;
+            lista->proba.liczbapomiarow++;
+
+            printf("Dodano pomiar!\n");
+            return;
+        }
+
+        lista = lista->next;
+    }
+
+    printf("Nie znaleziono proby\n");
 }

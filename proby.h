@@ -14,8 +14,11 @@ typedef struct Element {
     Proba proba;
     struct Element *next;
 } Element;
+
 void dodajprobe(Element **lista);
 void wyswietlproby(Element *lista);
 void szukajprobe(Element *lista, int numer);
+void edytujprobe(Element *lista, int numer);
+void dodajpomiar(Element *lista, int numer);
 
 #endif
